@@ -45,6 +45,10 @@ In der Moderationsansicht siehst du, wie viele Briefe jede Person bekommen hat, 
 - Wer das Supabase-Projekt besitzt, kann im Dashboard die Inhalte sehen (aber nicht, von wem sie stammen). Nach dem Workshop am besten den Briefkasten zurücksetzen oder das Projekt löschen.
 - Wer seinen Browser wechselt, verliert seine Anmeldung und muss neu beitreten. Doppelte Einträge kannst du in der Moderation entfernen.
 
+## Technik & Gestaltung
+- Oberfläche mit **Bootstrap 5.3.3** (per CDN, keine Installation nötig), Farben über CSS-Variablen auf EnBW-Tiefblau `#000099` und EnBW-Orange `#FD951F` angepasst – zu finden im ersten `<style>`-Block der `index.html`.
+- Der Header (Umschlag mit Herz, Zeitungsschnipsel-Titel) ist eine eigene SVG-Grafik.
+
 ## Schrift
 Barlow (Google Fonts) als frei verfügbare, DIN-nahe Annäherung an die EnBW-Hausschrift. Falls ihr eine Lizenz für EnBW DIN Pro als Webfont habt: Dateien ins Repo legen und per `@font-face` einbinden.
 
