@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Vibes to Go</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, verspielt, persönlich – Fanpost, kein Formular
+   IDEA: ein Briefkasten voller versiegelter Umschläge, der erst am Ende aufgeht
+   PICTURE: der Umschlag mit Herz-Siegel, Umschläge als Karten für jede Person
+   COLOUR and TYPE: EnBW-Tiefblau #000099 + Orange #FD951F auf Weiß, Header hellblau; Barlow (DIN-artig)
+   LAYOUT: ein Arbeitsfenster, oben kompakter Kopf, darunter die aktuelle Aufgabe */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f3a);--hero:light-dark(#cfdaf0,#141a5c);--env:light-dark(#e3eaf8,#1f2770);--ink:light-dark(#000099,#c9d3ff);--txt:light-dark(#0b1033,#f1f4ff);--royal:light-dark(#000099,#3d4dff);--tan:#fd951f;--paper:light-dark(#ffffff,#f6f7fc);--paperink:#0b1033;--card:light-dark(#eef2fa,#151b55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Barlow,"DIN Next","Helvetica Neue",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 22px;border-radius:999px;border:3px solid var(--tan);background:var(--tan);color:#000099;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--txt);border-color:var(--ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.env:focus-visible,.stk:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--hero)}
+.hero .blob1{position:absolute;left:0;top:0;width:34%;height:62%;fill:var(--royal)}
+.hero .blob2{position:absolute;right:0;bottom:0;width:30%;height:55%;fill:var(--tan)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(24px,4vw,48px)}
+.cut{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.cut span{display:inline-block;background:var(--paper);color:var(--paperink);font:800 clamp(34px,6vw,58px)/1 "Barlow Condensed",Barlow,sans-serif;text-transform:none;padding:4px 10px 6px;box-shadow:3px 3px 0 var(--ink)}
+.cut span:nth-child(1){transform:rotate(-2deg)}.cut span:nth-child(2){transform:rotate(1.5deg);background:#000099;color:#fff}.cut span:nth-child(3){transform:rotate(-1deg)}.cut span:nth-child(4){transform:rotate(2.5deg);background:var(--tan);color:#000099}
+.sub{font:600 clamp(20px,2.4vw,24px)/1.2 Barlow,Arial,sans-serif;margin:0 0 8px;color:var(--ink)}
+.hero p.lead{margin:0;max-width:46ch}
+.envbig{width:100%;max-width:400px;justify-self:center;aspect-ratio:1.25}
+.envbig .flap{transform-origin:50% 20%;transition:transform .6s}
+.envbig .heart{animation:beat 2.4s ease-in-out infinite;transform-origin:50% 45%;transform-box:fill-box}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
+@media(max-width:600px){.hero .blob2{width:38%;height:26%}.hero .in{grid-template-columns:1fr}.envbig{max-width:260px;order:-1}}
+</style>
+<header class="hero">
+  <svg class="blob1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100L78 38 42 32 0 62Z"/></svg>
+  <svg class="blob2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 100H0L40 70 52 78 100 30Z"/></svg>
+  <div class="wrap in">
+    <div>
+      <h1 class="cut" aria-label="Good Vibes to Go."><span>Good</span><span>Vibes</span><span>to</span><span>Go.</span></h1>
+      <p class="sub">A little appreciation goes a long way.</p>
+      <p class="lead" id="lead">Schreib deinem Team anonyme Fanpost. Alle Briefe bleiben versiegelt, bis wir sie am Ende des Workshops gemeinsam öffnen.</p>
+    </div>
+    <svg class="envbig" viewBox="0 0 400 320" aria-hidden="true">
+      <g stroke="var(--tan)" stroke-width="12" stroke-linecap="round"><path d="M70 40l22 30M40 100l50 9M330 80l-40 26M310 150l55 6"/></g>
+      <g transform="rotate(-7 200 170)">
+        <rect x="88" y="70" width="230" height="190" fill="var(--env)" opacity=".7"/>
+        <rect x="100" y="82" width="206" height="166" rx="6" fill="var(--env)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M100 248l78-90M306 248l-78-90" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+        <path class="flap" d="M100 86l103 80 103-80" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/>
+        <path class="heart" d="M203 182c-20-14-34-26-34-42 0-12 9-20 19-20 7 0 12 4 15 9 3-5 8-9 15-9 10 0 19 8 19 20 0 16-14 28-34 42z" fill="var(--tan)" stroke="var(--ink)" stroke-width="5"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.bar{background:var(--ink);color:var(--bg)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;min-height:52px;padding-block:8px}
+.bar b{font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--tan)}
+.dot.open{background:#7ee0a0}
+</style>
+<div class="bar"><div class="wrap">
+  <span class="pill"><span class="dot" id="sdot"></span><span id="status">Verbinde …</span></span>
+  <span class="pill" id="who"></span>
+</div></div>
+
+<style>
+main.wrap{padding-block:clamp(28px,4vw,52px)}
+h2{font:800 clamp(28px,3.8vw,36px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0 0 6px}
+.hint{margin:0 0 20px;color:var(--ink)}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:6px 6px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{min-height:44px;font-size:16px;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--paperink);flex:1 1 220px}
+.msg{padding:14px 18px;border:3px dashed var(--ink);border-radius:14px;margin:0 0 20px}
+</style>
+<main class="wrap">
+
+
+  <section id="vLoad" class="panel"><h2>Einen Moment …</h2><p class="hint" id="loadMsg" style="margin:0">Der Briefkasten wird geöffnet.</p></section>
+
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.links{display:grid;gap:14px;margin-top:18px}
+.lk{background:var(--paper);color:var(--paperink);border:3px solid var(--ink);border-radius:12px;padding:12px 14px}
+.lk b{display:block;margin-bottom:4px}
+.lk code{display:block;font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}
+.err{color:#a0461c;font-weight:700;min-height:1.5em;margin:10px 0 0}
+</style>
+  <section id="vStart" class="hide">
+    <div class="two">
+      <div class="panel">
+        <h2>Briefkasten öffnen</h2>
+        <p class="hint">Du hast einen Code bekommen? Gib ihn hier ein.</p>
+        <form id="codeF" class="row"><input type="text" id="codeIn" maxlength="24" placeholder="z. B. MELLI-1512" autocapitalize="characters" required><button class="btn" type="submit">Los</button></form>
+      </div>
+      <div class="panel">
+        <h2>Neuen Briefkasten anlegen</h2>
+        <p class="hint">Für die Moderation: Denk dir einen Code aus. Du bekommst einen Link fürs Team und einen geheimen Moderations-Link.</p>
+        <form id="newF" class="row"><input type="text" id="newIn" maxlength="24" placeholder="z. B. MELLI-1512" autocapitalize="characters" required><button class="btn ghost" type="submit">Anlegen</button></form>
+        <p class="err" id="newErr"></p>
+        <div class="links hide" id="newLinks"></div>
+      </div>
+    </div>
+  </section>
+  <section id="vJoin" class="panel hide">
+    <h2>Wer bist du?</h2>
+    <p class="hint">Dein Vorname, so wie dein Team dich kennt. Unter diesem Namen landet deine Fanpost bei dir.</p>
+    <form id="joinF" class="row">
+      <input type="text" id="joinName" maxlength="30" autocomplete="given-name" placeholder="z. B. Melli" required>
+      <button class="btn" type="submit">Briefkasten aufstellen</button>
+    </form>
+    <p class="err" id="joinErr"></p>
+  </section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;margin-top:6px}
+.env{position:relative;border:3px solid var(--ink);border-radius:8px;background:var(--env);aspect-ratio:1.45;cursor:pointer;padding:0;overflow:hidden;transition:transform .2s}
+.env:hover{transform:rotate(-1.5deg) translateY(-3px)}
+.env svg{position:absolute;inset:0;width:100%;height:100%}
+.env .nm{position:absolute;left:8px;right:8px;bottom:8px;background:var(--paper);color:var(--paperink);font:700 18px/1.2 Barlow,Arial,sans-serif;padding:4px 8px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.env .stamp{position:absolute;top:8px;right:8px;background:var(--royal);color:#fff;font:700 12px/1 Barlow;padding:6px 8px;border:2px dashed #fff;transform:rotate(6deg)}
+.env.done{background:var(--card)}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:600}
+.track{flex:1;height:14px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.track i{display:block;height:100%;background:var(--tan);width:0;transition:width .4s}
+.empty{padding:20px;border:3px dashed var(--ink);border-radius:14px;text-align:center}
+</style>
+  <section id="vWrite" class="hide">
+    <div class="msg" id="closedMsg" hidden>Der Briefeinwurf ist geschlossen. Gleich öffnen wir alle zusammen die Post.</div>
+    <h2>Fanpost schreiben</h2>
+    <p class="hint">Wähl einen Umschlag, schreib zwei kurze Sätze und wirf ihn ein. Konkret schlägt perfekt: ein Satz pro Frage reicht völlig.</p>
+    <div class="prog"><span id="progT">0 von 0</span><span class="track"><i id="progB"></i></span></div>
+    <div class="grid" id="envs"></div>
+  </section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgb(10 18 40/.55);display:grid;place-items:center;padding:16px;z-index:10;overflow-y:auto}
+.letter{width:min(560px,100%);background:var(--paper);color:var(--paperink);border:3px solid #000099;border-radius:6px;padding:clamp(18px,4vw,30px);box-shadow:8px 8px 0 #000099;position:relative;transform:rotate(-.6deg)}
+.letter h3{font:800 28px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0 0 4px}
+.letter .to{font:800 26px/1.05 "Barlow Condensed",Arial,sans-serif;color:#000099;margin:0 0 16px}
+.letter label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.letter textarea{width:100%;min-height:86px;resize:vertical;border:2px solid #000099;border-radius:10px;padding:10px 12px;background:#fff;color:#1a1a1a;font:500 18px/1.4 Barlow,Arial,sans-serif}
+.cnt{font-size:13px;color:#4a5078;text-align:right}
+.stks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stk{width:52px;height:52px;border-radius:12px;border:2px solid #000099;background:#eef3fb;cursor:pointer;padding:6px}
+.stk[aria-pressed=true]{background:#fd951f;box-shadow:inset 0 0 0 3px #fff}
+.stk svg{width:100%;height:100%}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
+.letter .btn.ghost{color:#1a1a1a;border-color:#000099}
+.anon{font-size:13px;color:#4a5078;margin:14px 0 0}
+</style>
+  <div class="dlg hide" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+    <form class="letter" id="letterF">
+      <h3 id="dlgH">Fanpost für</h3>
+      <p class="to" id="dlgTo"></p>
+      <label for="q1">Was ich an deiner Art zu arbeiten schätze …</label>
+      <textarea id="q1" maxlength="280" required></textarea>
+      <div class="cnt" id="c1">0 / 280</div>
+      <label for="q2">Eine Stärke von dir, auf die ich im Team nicht verzichten möchte …</label>
+      <textarea id="q2" maxlength="280"></textarea>
+      <div class="cnt" id="c2">0 / 280</div>
+      <label>Ein Sticker obendrauf</label>
+      <div class="stks" id="stks"></div>
+      <p class="anon">Anonym: Dein Name wird nicht mit dem Brief gespeichert.</p>
+      <p class="err" id="dlgErr"></p>
+      <div class="acts">
+        <button class="btn ghost" type="button" id="dlgX">Abbrechen</button>
+        <button class="btn" type="submit" id="dlgGo">Einwerfen</button>
+      </div>
+    </form>
+  </div>
+
+<style>
+.box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:28px}
+.box .n{font:800 clamp(48px,7vw,76px)/1 "Barlow Condensed",Barlow,sans-serif;color:var(--royal);background:var(--paper);padding:6px 18px;border:3px solid var(--ink);transform:rotate(-3deg);box-shadow:5px 5px 0 var(--ink)}
+.box p{margin:0}
+.seal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seal i{width:34px;height:24px;border:2px solid var(--ink);border-radius:3px;background:var(--env);position:relative}
+.seal i::after{content:"";position:absolute;left:11px;top:7px;width:10px;height:9px;background:var(--tan);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+</style>
+  <section id="vBox" class="hide">
+    <div class="box">
+      <span class="n" id="boxN">0</span>
+      <div><p><b>Briefe warten in deinem Briefkasten.</b> Sie bleiben versiegelt, bis wir sie gemeinsam öffnen.</p><div class="seal" id="seal"></div></div>
+    </div>
+  </section>
+
+<style>
+.reveal{columns:2 300px;column-gap:20px}
+.card{break-inside:avoid;margin:0 0 20px;background:var(--paper);color:var(--paperink);border:3px solid #000099;border-radius:4px;padding:22px 20px 18px;position:relative;box-shadow:5px 5px 0 #000099;animation:pop .7s backwards}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card .sk{position:absolute;top:-18px;right:14px;width:52px;height:52px;transform:rotate(12deg)}
+.card .q{font-size:13px;font-weight:700;color:#4a5078;margin:0 0 2px}
+.card .a{font:600 20px/1.35 Barlow,Arial,sans-serif;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .a:last-child{margin:0}
+@keyframes pop{from{opacity:0;transform:translateY(24px) rotate(-6deg) scale(.9)}}
+.rtop{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:0 0 22px}
+</style>
+  <section id="vOpen" class="hide">
+    <div class="rtop"><div><h2>Deine Fanpost</h2><p class="hint" style="margin:0" id="openHint">Lies in Ruhe. Das ist alles für dich.</p></div>
+    <button class="btn ghost" id="copyB" type="button">Alle Briefe kopieren</button></div>
+    <div class="reveal" id="cards"></div>
+  </section>
+
+<style>
+.fac{margin-top:40px;border-top:3px dashed var(--ink);padding-top:28px}
+.fac h2{font-size:24px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;background:var(--paper);color:var(--paperink);border:3px solid var(--ink)}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #c9d3e6}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.warn{color:#a0461c;font-weight:700}
+.fac small{display:block;margin-top:12px;color:var(--ink)}
+.x{border:0;background:none;color:#a0461c;cursor:pointer;min-height:36px;font-size:14px;text-decoration:underline}
+</style>
+  <section id="vFac" class="fac hide">
+    <h2>Moderation</h2>
+    <p class="hint">Nur du siehst diesen Bereich. Inhalte der Briefe werden hier nicht angezeigt.</p>
+    <div class="ctrl">
+      <button class="btn ghost" id="bClose" type="button">Einwurf schließen</button>
+      <button class="btn" id="bOpen" type="button">Alle Briefe öffnen</button>
+      <button class="btn ghost" id="bReset" type="button">Testlauf zurücksetzen</button>
+    </div>
+    <table><thead><tr><th>Person</th><th class="r">Briefe erhalten</th><th></th></tr></thead><tbody id="ftab"></tbody></table>
+    <small id="fsum"></small>
+    <div class="links" id="facLinks"></div>
+  </section>
+
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+// ---- Verbindung zu Supabase (Werte stehen in config.js) ----
+const CFG=window.GV_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn,args){
+  const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+  const t=await r.text();
+  if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m||('Fehler '+r.status))}
+  return t?JSON.parse(t):null;
+}
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const Q1='Was ich an deiner Art zu arbeiten schätze …',Q2='Eine Stärke von dir, auf die ich im Team nicht verzichten möchte …';
+const STK={
+ heart:'<svg viewBox="0 0 40 40"><path d="M20 34C9 26 4 20 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 7-5 13-16 21z" fill="#fd951f" stroke="#000099" stroke-width="2.5"/></svg>',
+ star:'<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="#ffd84a" stroke="#000099" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+ bolt:'<svg viewBox="0 0 40 40"><path d="M23 2L7 23h11l-3 15 18-22H21z" fill="#fd951f" stroke="#000099" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+ flower:'<svg viewBox="0 0 40 40"><g fill="#f2a7c3" stroke="#000099" stroke-width="2.5"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="18" r="7"/><circle cx="27" cy="31" r="7"/><circle cx="13" cy="31" r="7"/><circle cx="9" cy="18" r="7"/></g><circle cx="20" cy="21" r="6" fill="#ffd84a" stroke="#000099" stroke-width="2.5"/></svg>',
+ rocket:'<svg viewBox="0 0 40 40"><path d="M20 3c8 6 10 15 6 26H14C10 18 12 9 20 3z" fill="#e3eaf8" stroke="#000099" stroke-width="2.5"/><circle cx="20" cy="15" r="4" fill="#000099"/><path d="M14 29l-5 7 8-3M26 29l5 7-8-3" fill="#fd951f" stroke="#000099" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+ smile:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ffd84a" stroke="#000099" stroke-width="2.5"/><circle cx="14" cy="16" r="2.2" fill="#000099"/><circle cx="26" cy="16" r="2.2" fill="#000099"/><path d="M12 23c4 6 12 6 16 0" fill="none" stroke="#000099" stroke-width="2.5" stroke-linecap="round"/></svg>'
+};
+const STKN={heart:'Herz',star:'Stern',bolt:'Blitz',flower:'Blume',rocket:'Rakete',smile:'Smiley'};
+const ENV='<svg viewBox="0 0 145 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l68 46 69-46M4 94l52-40M141 94l-52-40" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M72 58c-8-6-13-10-13-16 0-4 3-7 7-7 3 0 5 2 6 4 1-2 3-4 6-4 4 0 7 3 7 7 0 6-5 10-13 16z" fill="var(--tan)" stroke="var(--ink)" stroke-width="2.5"/></svg>';
+
+// ---- Zustand ----
+const qs=new URLSearchParams(location.search);
+const room=(qs.get('r')||'').trim().toUpperCase();
+const akey=qs.get('admin')||'';
+let admin=false,me=ls.get('gv-me-'+room,null),sent=ls.get('gv-sent-'+room,{});
+let S={exists:true,open:false,closed:false,me_ok:false,inbox:0,people:[]},inbox=null,current=null,stk='heart',busy=false,timer=null;
+
+function show(ids){for(const id of ['vLoad','vStart','vJoin','vWrite','vBox','vOpen'])$('#'+id).classList.toggle('hide',!ids.includes(id))}
+function base(){return location.origin+location.pathname}
+function linkBox(label,url,note){return `<div class="lk"><b>${esc(label)}</b><code>${esc(url)}</code>${note?`<p class="hint" style="margin:0 0 8px;font-size:14px">${esc(note)}</p>`:''}<button class="btn ghost" type="button" data-copy="${esc(url)}">Link kopieren</button></div>`}
+
+function render(){
+  $('#sdot').classList.toggle('open',S.open);
+  $('#status').textContent=!room?'Kein Briefkasten gewählt':!S.exists?'Briefkasten nicht gefunden':S.open?'Die Post ist offen!':S.closed?'Einwurf geschlossen – gleich wird geöffnet':'Briefeinwurf offen – Briefe bleiben versiegelt';
+  const mine=S.me_ok&&me?S.people.find(p=>p.id===me.id):null;
+  $('#who').textContent=room?('Briefkasten '+room+(mine?' · '+mine.name:'')):'';
+  if(admin)renderFac();
+  if(!S.exists){show(['vLoad']);$('#loadMsg').textContent='Den Briefkasten „'+room+'“ gibt es nicht. Prüf bitte den Link oder Code.';return}
+  if(!mine){show(['vJoin']);return}
+  if(S.open){show(['vOpen']);renderCards();return}
+  const others=S.people.filter(p=>p.id!==me.id);
+  others.sort((a,b)=>(!!sent[a.id]-!!sent[b.id])||(a.count-b.count)||a.name.localeCompare(b.name,'de'));
+  const done=others.filter(p=>sent[p.id]).length;
+  $('#progT').textContent=done+' von '+others.length+' geschrieben';
+  $('#progB').style.width=(others.length?done/others.length*100:0)+'%';
+  $('#closedMsg').hidden=!S.closed;
+  $('#envs').innerHTML=others.length?others.map(p=>`<button class="env${sent[p.id]?' done':''}" data-id="${esc(p.id)}" type="button" ${S.closed?'disabled':''} aria-label="Fanpost für ${esc(p.name)}${sent[p.id]?', bereits geschrieben':''}">${ENV}${sent[p.id]?'<span class="stamp">EINGEWORFEN</span>':''}<span class="nm">${esc(p.name)}</span></button>`).join(''):'<div class="empty">Noch ist niemand außer dir da. Sobald dein Team beitritt, erscheinen hier die Umschläge.</div>';
+  $('#boxN').textContent=S.inbox;
+  $('#seal').innerHTML='<i></i>'.repeat(Math.min(S.inbox,30));
+  show(['vWrite','vBox']);
+}
+
+function renderCards(){
+  if(!inbox){$('#cards').innerHTML='<div class="empty">Briefe werden geöffnet …</div>';return}
+  $('#openHint').textContent=inbox.length?inbox.length+(inbox.length===1?' Brief':' Briefe')+' von deinem Team. Lies in Ruhe – das ist alles für dich.':'Diesmal ist kein Brief bei dir angekommen.';
+  $('#copyB').classList.toggle('hide',!inbox.length);
+  $('#cards').innerHTML=inbox.map((p,i)=>`<article class="card" style="animation-delay:${Math.min(i,12)*.15}s"><span class="sk">${STK[p.sticker]||STK.heart}</span><p class="q">${esc(Q1)}</p><p class="a">${esc(p.a1)}</p>${p.a2?`<p class="q">${esc(Q2)}</p><p class="a">${esc(p.a2)}</p>`:''}</article>`).join('');
+}
+
+function renderFac(){
+  $('#vFac').classList.remove('hide');
+  const rows=S.people.slice().sort((a,b)=>a.count-b.count);
+  const n=rows.length,total=rows.reduce((s,p)=>s+p.count,0);
+  $('#ftab').innerHTML=n?rows.map(p=>`<tr><td>${esc(p.name)}</td><td class="r${p.count<Math.max(1,(n-1)/2)?' warn':''}">${p.count}</td><td class="r"><button class="x" data-del="${esc(p.id)}" type="button">entfernen</button></td></tr>`).join(''):'<tr><td colspan="3">Noch niemand beigetreten.</td></tr>';
+  $('#fsum').textContent=n+' Personen · '+total+' Briefe insgesamt'+(n>1?' · Ziel bei allen für alle: '+n*(n-1):'')+'. Orange markiert = deutlich weniger Post; diese Umschläge stehen bei allen ganz vorn.';
+  $('#bClose').textContent=S.closed?'Einwurf wieder öffnen':'Einwurf schließen';
+  $('#bOpen').textContent=S.open?'Briefe wieder versiegeln':'Alle Briefe öffnen';
+  if(!$('#facLinks').dataset.done){$('#facLinks').dataset.done=1;$('#facLinks').innerHTML=linkBox('Link fürs Team (z. B. ins Conceptboard)',base()+'?r='+encodeURIComponent(room))+linkBox('Dein Moderations-Link – nicht teilen',base()+'?r='+encodeURIComponent(room)+'&admin='+encodeURIComponent(akey))}
+}
+
+async function poll(){
+  try{
+    S=await rpc('gv_state',{p_room:room,p_person:me?.id||null,p_pkey:me?.pkey||null});
+    if(me&&!S.me_ok&&S.exists){me=null;ls.set('gv-me-'+room,null)}
+    if(S.open&&S.me_ok&&!inbox){inbox=await rpc('gv_inbox',{p_room:room,p_person:me.id,p_pkey:me.pkey})}
+    if(!S.open)inbox=null;
+    render();
+  }catch(e){$('#status').textContent='Verbindung hakt – neuer Versuch …'}
+  clearTimeout(timer);timer=setTimeout(poll,S.open?15000:4000);
+}
+
+async function setState(open,closed){if(busy)return;busy=true;try{await rpc('gv_admin_set',{p_room:room,p_key:akey,p_open:open,p_closed:closed});await poll()}catch(e){$('#fsum').textContent=e.message}busy=false}
+
+function openDlg(id){
+  current=id;$('#dlgTo').textContent=S.people.find(p=>p.id===id)?.name||'';
+  $('#q1').value='';$('#q2').value='';stk='heart';$('#c1').textContent='0 / 280';$('#c2').textContent='0 / 280';$('#dlgErr').textContent='';
+  $('#stks').innerHTML=Object.keys(STK).map(k=>`<button type="button" class="stk" data-s="${k}" aria-pressed="${k===stk}" aria-label="Sticker ${STKN[k]}">${STK[k]}</button>`).join('');
+  $('#dlgGo').disabled=false;$('#dlgGo').textContent='Einwerfen';
+  $('#dlg').classList.remove('hide');setTimeout(()=>$('#q1').focus(),50);
+}
+function closeDlg(){$('#dlg').classList.add('hide');current=null}
+
+// ---- Ereignisse ----
+$('#envs').addEventListener('click',e=>{const b=e.target.closest('.env');if(b&&!S.closed)openDlg(b.dataset.id)});
+$('#dlgX').addEventListener('click',closeDlg);
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)closeDlg()});
+$('#stks').addEventListener('click',e=>{const b=e.target.closest('.stk');if(!b)return;stk=b.dataset.s;for(const x of document.querySelectorAll('.stk'))x.setAttribute('aria-pressed',x===b)});
+for(const n of [1,2])$('#q'+n).addEventListener('input',e=>{$('#c'+n).textContent=e.target.value.length+' / 280'});
+$('#letterF').addEventListener('submit',async e=>{
+  e.preventDefault();const a1=$('#q1').value.trim(),a2=$('#q2').value.trim();if(!a1||!current)return;
+  $('#dlgGo').disabled=true;$('#dlgGo').textContent='Wird eingeworfen …';
+  try{await rpc('gv_send',{p_room:room,p_person:me.id,p_pkey:me.pkey,p_to:current,p_a1:a1,p_a2:a2,p_sticker:stk});sent[current]=1;ls.set('gv-sent-'+room,sent);closeDlg();poll()}
+  catch(err){$('#dlgErr').textContent=err.message;$('#dlgGo').disabled=false;$('#dlgGo').textContent='Nochmal versuchen'}
+});
+$('#joinF').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('#joinName').value.trim().slice(0,30);if(!name)return;$('#joinErr').textContent='';
+  try{const r=await rpc('gv_join',{p_room:room,p_name:name});me=r[0];ls.set('gv-me-'+room,me);poll()}catch(err){$('#joinErr').textContent=err.message}
+});
+$('#codeF').addEventListener('submit',e=>{e.preventDefault();const c=$('#codeIn').value.trim().toUpperCase();if(c)location.search='?r='+encodeURIComponent(c)});
+$('#newF').addEventListener('submit',async e=>{
+  e.preventDefault();$('#newErr').textContent='';
+  try{const r=(await rpc('gv_create_room',{p_code:$('#newIn').value}))[0];
+    const team=base()+'?r='+encodeURIComponent(r.code),mod=team+'&admin='+encodeURIComponent(r.admin_key);
+    $('#newLinks').innerHTML=linkBox('Link fürs Team',team,'Den kannst du ins Conceptboard legen.')+linkBox('Dein Moderations-Link',mod,'Nur für dich. Speicher ihn gut ab – ohne ihn kannst du die Briefe nicht öffnen.');
+    $('#newLinks').classList.remove('hide');
+  }catch(err){$('#newErr').textContent=err.message}
+});
+$('#bClose').addEventListener('click',()=>setState(S.open,!S.closed));
+$('#bOpen').addEventListener('click',()=>S.open?setState(false,S.closed):setState(true,true));
+$('#bReset').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Wirklich alles löschen?';setTimeout(()=>{delete b.dataset.armed;b.textContent='Testlauf zurücksetzen'},4000);return}
+  try{await rpc('gv_admin_reset',{p_room:room,p_key:akey});sent={};ls.set('gv-sent-'+room,sent);delete b.dataset.armed;b.textContent='Zurückgesetzt ✓';poll()}catch(err){$('#fsum').textContent=err.message}});
+$('#ftab').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.armed){try{await rpc('gv_admin_remove',{p_room:room,p_key:akey,p_person:b.dataset.del});poll()}catch(err){$('#fsum').textContent=err.message}}else{b.dataset.armed=1;b.textContent='sicher?'}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopiert ✓'}catch(err){b.textContent='Bitte manuell kopieren'}});
+$('#copyB').addEventListener('click',async()=>{const t=(inbox||[]).map((p,i)=>`Brief ${i+1}\n${Q1}\n${p.a1}${p.a2?`\n${Q2}\n${p.a2}`:''}`).join('\n\n');try{await navigator.clipboard.writeText('Good Vibes to Go – meine Fanpost\n\n'+t);$('#copyB').textContent='Kopiert ✓'}catch(e){$('#copyB').textContent='Kopieren ging nicht'}});
+
+// ---- Start ----
+(async()=>{
+  if(!CFG.url||!CFG.key||/DEIN-PROJEKT/.test(CFG.url)){$('#loadMsg').textContent='Noch nicht eingerichtet: Trag in config.js die Supabase-URL und den Publishable Key ein (siehe README).';$('#status').textContent='Nicht verbunden';return}
+  if(!room){show(['vStart']);$('#status').textContent='Willkommen';return}
+  if(akey){try{admin=await rpc('gv_admin_ok',{p_room:room,p_key:akey})}catch(e){}}
+  poll();
+})();
+}
+</script>
+</body>
+</html>
