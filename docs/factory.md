@@ -31,15 +31,15 @@ Address line in posts: `(Julia)`. Agent messages start with `[Claude via Julia]`
 | | |
 |---|---|
 | Tool | Miro |
-| Board | TODO: new board "Good Vibes to Go – Story Map" |
-| Frame | TODO |
+| Board | https://miro.com/app/board/uXjVEDo3PXQ=/ |
+| Frame | Story Map Good Vibes to Go (3458764693183409976) |
 | Bands (slices) | Walking Skeleton = milestone "Walking Skeleton"; Workshop 15.12. = milestone "Workshop 15.12."; Später = milestone "Später" |
 | Columns (steps) | Briefkasten anlegen, Beitreten, Fanpost schreiben, Warten, Gemeinsam öffnen, Moderieren; non-functional column: Qualität |
 | Card title | `NN - Kurzer Titel` |
 | Card number | taken from the GitHub issue number |
 | Order of work | slices top to bottom, within a slice columns left to right, within a column from the top |
 | Colors | live `#8fd14f`, in progress `#ff8c00`, open `#c4c4c4`, open question pink |
-| Layout notes | TODO after the board exists |
+| Layout notes | frame 2944 x 1084 at 0,0; columns 380 px apart, first card x = 282 (frame-relative); bands: Walking Skeleton y 176-436, Workshop 15.12. y 468-760, Später y 792-1052; cards 320 x 88, first card 16 px below the band top, then 24 px gaps |
 
 ## Tracker
 
@@ -49,18 +49,16 @@ Address line in posts: `(Julia)`. Agent messages start with `[Claude via Julia]`
 | Team / project | issues of the repo below |
 | Issue key in commits | `Refs #NN` (or `Closes #NN` in the pull request) |
 | Labels | non-functional: "qualität"; open question: "offene frage"; bug: "bug" |
-| Statuses | label-based, as in the table below |
-
-GitHub Issues has no statuses of its own; the status is a label (only one at a time) plus the issue state.
+| Statuses | GitHub's own issue statuses (REST, header `X-GitHub-Api-Version: 2026-03-10`) |
 
 | Status | Status category | Kanban term | Queue / activity |
 |---|---|---|---|
-| open, no status label | captured | first status | queue |
-| label "bereit" | ready for delivery | input queue | queue |
-| label "in arbeit" | in delivery | commitment point | activity |
-| label "in review" (pull request open) | in review | Ready for Review | queue |
-| closed as completed | done | delivery point | |
-| closed as not planned | canceled | discard / abort | |
+| Backlog | captured | first status | |
+| Todo | ready for delivery | input queue | queue |
+| In progress | in delivery | commitment point | activity |
+| In review | in review | Ready for Review | queue |
+| Done | done | delivery point | |
+| Not planned | canceled | discard / abort | |
 
 ## Chat
 
