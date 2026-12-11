@@ -52,7 +52,19 @@ In der Moderationsansicht siehst du, wie viele Briefe jede Person bekommen hat, 
 ## Schrift
 Barlow (Google Fonts) als frei verfügbare, DIN-nahe Annäherung an die EnBW-Hausschrift. Falls ihr eine Lizenz für EnBW DIN Pro als Webfont habt: Dateien ins Repo legen und per `@font-face` einbinden.
 
+## Specs
+
+Die Specs prüfen, dass Briefe privat bleiben, bis die Moderation sie öffnet (Karte 3). Sie laufen bei jedem Push auf `main` und jedem Pull Request automatisch (GitHub Actions, Workflow „Specs“).
+
+Lokal mit Ruby 3.3 und einer Postgres-Datenbank:
+
+```
+bundle install
+DATABASE_URL=postgres://user:pass@localhost:5432/postgres bundle exec rspec
+```
+
 ## Dateien
 - `index.html` – die App
 - `config.js` – Supabase-URL und Key
 - `supabase-setup.sql` – Tabellen und Funktionen
+- `spec/` – Specs, `.github/workflows/specs.yml` – automatischer Lauf
