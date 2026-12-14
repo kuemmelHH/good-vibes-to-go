@@ -200,10 +200,22 @@ body.joined .hero .row{padding-block:14px}body.joined .cut{margin:0}body.joined 
 .letter-card .a:last-child{margin:0}
 .letter-card .from{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--enbw-blue);font-size:18px}
 </style>
+<style>
+#printTitle{display:none}
+@media print {
+  .hero,nav,#steps,#vFac,#copyB,#pdfB,#openHint,.dlg,#vOpen h2{display:none!important}
+  #printTitle{display:block!important;margin:0 0 18px;padding-bottom:10px;border-bottom:3px solid #fd951f}
+  #printTitle b{display:block;font-size:26px;color:#000099}
+  body{background:#fff}main.container{padding:0!important;max-width:none}
+  .letter-card{animation:none!important;box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .letter-card .sk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
   <section id="vOpen" class="hide">
+    <div id="printTitle"><b>Meine Fanpost</b><span id="printSub"></span></div>
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
       <div><h2 class="h3 mb-1">Deine Fanpost</h2><p class="text-secondary mb-0" id="openHint">Lies in Ruhe. Das ist alles für dich.</p></div>
-      <button class="btn btn-outline-primary" id="copyB" type="button">Alle Briefe kopieren</button>
+      <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" id="pdfB" type="button">Als PDF speichern</button><button class="btn btn-outline-primary" id="copyB" type="button">Alle Briefe kopieren</button></div>
     </div>
     <div class="reveal" id="cards"></div>
   </section>
@@ -292,6 +304,7 @@ function renderCards(){
   if(!inbox){$('#cards').innerHTML='<div class="empty">Briefe werden geöffnet …</div>';return}
   $('#openHint').textContent=inbox.length?inbox.length+(inbox.length===1?' Brief':' Briefe')+' von deinem Team. Lies in Ruhe – das ist alles für dich.':'Diesmal ist kein Brief bei dir angekommen.';
   $('#copyB').classList.toggle('hide',!inbox.length);
+  $('#pdfB').classList.toggle('hide',!inbox.length);
   $('#cards').innerHTML=inbox.map((p,i)=>`<article class="card letter-card" style="animation-delay:${Math.min(i,12)*.15}s"><span class="sk">${STK[p.sticker]||STK.heart}</span><p class="q">${esc(Q1)}</p><p class="a">${esc(p.a1)}</p>${p.a2?`<p class="q">${esc(Q2)}</p><p class="a">${esc(p.a2)}</p>`:''}${p.from_name?`<p class="from">von ${esc(p.from_name)}</p>`:''}</article>`).join('');
 }
 
@@ -360,6 +373,7 @@ $('#bReset').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.da
   try{await rpc('gv_admin_reset',{p_room:room,p_key:akey});sent={};ls.set('gv-sent-'+room,sent);delete b.dataset.armed;b.textContent='Zurückgesetzt ✓';poll()}catch(err){$('#fsum').textContent=err.message}});
 $('#ftab').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.armed){try{await rpc('gv_admin_remove',{p_room:room,p_key:akey,p_person:b.dataset.del});poll()}catch(err){$('#fsum').textContent=err.message}}else{b.dataset.armed=1;b.textContent='sicher?'}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopiert ✓'}catch(err){b.textContent='Bitte manuell kopieren'}});
+$('#pdfB').addEventListener('click',()=>{const mine=S.people.find(p=>p.id===me?.id);$('#printSub').textContent='Good Vibes to Go'+(mine?' · für '+mine.name:'')+' · '+new Date().toLocaleDateString('de-DE');window.print()});
 $('#copyB').addEventListener('click',async()=>{const t=(inbox||[]).map((p,i)=>`Brief ${i+1}${p.from_name?' von '+p.from_name:''}\n${Q1}\n${p.a1}${p.a2?`\n${Q2}\n${p.a2}`:''}`).join('\n\n');try{await navigator.clipboard.writeText('Good Vibes to Go – meine Fanpost\n\n'+t);$('#copyB').textContent='Kopiert ✓'}catch(e){$('#copyB').textContent='Kopieren ging nicht'}});
 
 // ---- Start ----
