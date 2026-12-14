@@ -41,6 +41,14 @@ module MailboxSteps
     as_browser("select * from gv_inbox($1, $2, $3)", [room.code, person.id, key]).map { |r| r["a1"] }
   end
 
+  def letters_with_sender(room, person, key: person.pkey)
+    as_browser("select a1, from_name from gv_inbox($1, $2, $3)", [room.code, person.id, key]).map { |r| [r["a1"], r["from_name"]] }
+  end
+
+  def remove_person(room, person)
+    as_browser("select gv_admin_remove($1, $2, $3)", [room.code, room.admin_key, person.id])
+  end
+
   def mailbox_state(room, person)
     JSON.parse(as_browser("select gv_state($1, $2, $3) as s", [room.code, person.id, person.pkey]).first["s"])
   end

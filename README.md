@@ -1,6 +1,6 @@
 # Good Vibes to Go – The Appreciation Drop
 
-Digitale Wertschätzungstüte für Remote-Workshops. Alle schreiben anonyme Fanpost an ihre Teammitglieder. Die Briefe bleiben versiegelt, bis die Moderation sie am Ende für alle gleichzeitig öffnet.
+Digitale Wertschätzungstüte für Remote-Workshops. Alle schreiben Fanpost an ihre Teammitglieder. Die Briefe bleiben versiegelt, bis die Moderation sie am Ende für alle gleichzeitig öffnet.
 
 Läuft als statische Seite auf **GitHub Pages**, die Briefe liegen in **Supabase**. Teilnehmende brauchen keinen Account.
 
@@ -39,14 +39,15 @@ In der Moderationsansicht siehst du, wie viele Briefe jede Person bekommen hat, 
 
 **Probelauf:** Mit **Testlauf zurücksetzen** werden alle Personen und Briefe dieses Briefkastens gelöscht.
 
-## Datenschutz & Anonymität
-- Absender werden nicht gespeichert, Briefe haben keinen Zeitstempel.
+## Datenschutz
+- Auf jedem Brief steht, von wem er ist. Sichtbar wird der Name erst beim gemeinsamen Öffnen und nur für die Empfängerin. Briefe haben keinen Zeitstempel.
+- **Update einer bestehenden Datenbank:** `supabase-setup.sql` einfach erneut im SQL Editor ausführen. Briefkästen und Briefe bleiben erhalten.
 - Der Browser kann die Tabellen nicht direkt lesen. Briefe gibt nur die Funktion `gv_inbox` heraus: nur an die Empfänger:in (mit ihrem persönlichen Schlüssel) und erst nach dem Öffnen.
-- Wer das Supabase-Projekt besitzt, kann im Dashboard die Inhalte sehen (aber nicht, von wem sie stammen). Nach dem Workshop am besten den Briefkasten zurücksetzen oder das Projekt löschen.
+- Wer das Supabase-Projekt besitzt, kann im Dashboard Inhalte und Absender sehen. Nach dem Workshop am besten den Briefkasten zurücksetzen oder das Projekt löschen.
 - Wer seinen Browser wechselt, verliert seine Anmeldung und muss neu beitreten. Doppelte Einträge kannst du in der Moderation entfernen.
 
 ## Technik & Gestaltung
-- Oberfläche mit **Bootstrap 5.3.3** (per CDN, keine Installation nötig), Farben über CSS-Variablen auf EnBW-Tiefblau `#000099` und EnBW-Orange `#FD951F` angepasst – zu finden im ersten `<style>`-Block der `index.html`.
+- Oberfläche mit **Bootstrap 5.3.3** (liegt in `assets/`, keine Installation nötig), Farben über CSS-Variablen auf EnBW-Tiefblau `#000099` und EnBW-Orange `#FD951F` angepasst – zu finden im ersten `<style>`-Block der `index.html`.
 - Der Header (Umschlag mit Herz, Zeitungsschnipsel-Titel) ist eine eigene SVG-Grafik.
 
 ## Schrift

@@ -54,7 +54,8 @@ RSpec.describe "3 - Briefe privat bis zum Öffnen", story: "CARD-3" do
   end
 
   context "beim Speichern eines Briefs" do
-    it "steht nirgends, wer ihn geschrieben hat, und auch keine Uhrzeit" do
+    # Geändert mit Karte 11: der Absender wird gespeichert, sichtbar erst beim Öffnen (spec/db/sender_spec.rb).
+    it "steht keine Uhrzeit dabei" do
       write_letter(room, from: anna, to: ben, text: "Danke!")
       columns = TestDatabase.connection.exec(<<~SQL).map { |r| [r["column_name"], r["data_type"]] }.to_h
         select column_name, data_type from information_schema.columns where table_name = 'posts'
@@ -62,9 +63,9 @@ RSpec.describe "3 - Briefe privat bis zum Öffnen", story: "CARD-3" do
       stored = TestDatabase.connection.exec("select * from posts").to_a
 
       aggregate_failures do
-        expect(columns.keys).to match_array(%w[id room to_person a1 a2 sticker k])
+        expect(columns.keys).to match_array(%w[id room to_person from_person a1 a2 sticker k])
         expect(columns.values).not_to include(a_string_matching(/time|date/))
-        expect(stored.flat_map(&:values)).not_to include(anna.id)
+        expect(stored.size).to eq(1)
       end
     end
   end

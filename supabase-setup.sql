@@ -1,10 +1,12 @@
 -- Good Vibes to Go – Supabase-Setup
 -- Einmal komplett im Supabase SQL Editor ausführen (Run).
+-- Das Skript lässt sich jederzeit erneut ausführen (Updates): vorhandene Briefkästen und Briefe bleiben.
 -- Sicherheitsprinzip: Die Tabellen sind für den Browser komplett gesperrt (RLS ohne Policies).
 -- Die App spricht nur über die Funktionen unten mit der Datenbank. Diese prüfen:
 --   * Briefe gibt es nur für die Empfänger:in (mit ihrem persönlichen Schlüssel)
 --   * und erst, wenn die Moderation "Alle Briefe öffnen" gedrückt hat.
---   * Absender:innen werden nie gespeichert, Briefe haben keinen Zeitstempel.
+--   * Die Absenderin wird gespeichert, ist aber erst nach dem Öffnen und nur für die Empfängerin sichtbar.
+--   * Briefe haben keinen Zeitstempel.
 
 create extension if not exists pgcrypto;
 
@@ -27,11 +29,15 @@ create table if not exists posts (
   id        uuid primary key default gen_random_uuid(),
   room      text not null references rooms(code) on delete cascade,
   to_person uuid not null references people(id) on delete cascade,
+  from_person uuid references people(id) on delete set null,
   a1        text not null check (char_length(a1) between 1 and 280),
   a2        text not null default '' check (char_length(a2) <= 280),
   sticker   text not null default 'heart' check (char_length(sticker) <= 20),
   k         double precision not null default random()
 );
+
+-- Update für Datenbanken von vor dem 14.12.2026 (Karte 11):
+alter table posts add column if not exists from_person uuid references people(id) on delete set null;
 
 alter table rooms  enable row level security;
 alter table people enable row level security;
@@ -85,16 +91,18 @@ begin
   if (select is_closed from rooms where code = p_room) then raise exception 'Der Einwurf ist geschlossen.'; end if;
   if p_to = p_person then raise exception 'Fanpost an dich selbst geht leider nicht.'; end if;
   if not exists(select 1 from people where id = p_to and room = p_room) then raise exception 'Diese Person gibt es hier nicht.'; end if;
-  insert into posts(room, to_person, a1, a2, sticker) values (p_room, p_to, trim(p_a1), coalesce(trim(p_a2), ''), coalesce(p_sticker, 'heart'));
+  insert into posts(room, to_person, from_person, a1, a2, sticker) values (p_room, p_to, p_person, trim(p_a1), coalesce(trim(p_a2), ''), coalesce(p_sticker, 'heart'));
 end $$;
 
-create or replace function gv_inbox(p_room text, p_person uuid, p_pkey text)
-returns table(a1 text, a2 text, sticker text)
+drop function if exists gv_inbox(text, uuid, text);
+create function gv_inbox(p_room text, p_person uuid, p_pkey text)
+returns table(a1 text, a2 text, sticker text, from_name text)
 language plpgsql security definer set search_path = public stable as $$
 begin
   if not gv_me_ok(p_room, p_person, p_pkey) then raise exception 'Du bist in diesem Briefkasten nicht angemeldet.'; end if;
   if not (select is_open from rooms where code = p_room) then return; end if;
-  return query select po.a1, po.a2, po.sticker from posts po where po.to_person = p_person order by po.k;
+  return query select po.a1, po.a2, po.sticker, pp.name from posts po left join people pp on pp.id = po.from_person
+    where po.to_person = p_person order by po.k;
 end $$;
 
 create or replace function gv_admin_ok(p_room text, p_key text)
