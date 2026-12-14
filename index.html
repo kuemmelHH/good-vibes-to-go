@@ -56,7 +56,7 @@ body.joined .hero .row{padding-block:14px}body.joined .cut{margin:0}body.joined 
       <div class="col-md-7 order-2 order-md-1">
         <h1 class="cut" aria-label="Good Vibes to Go."><span>Good</span><span>Vibes</span><span>to</span><span>Go.</span></h1>
         <p class="sub">A little appreciation goes a long way.</p>
-        <p class="mb-0" style="max-width:46ch">Schreib deinem Team anonyme Fanpost. Alle Briefe bleiben versiegelt, bis wir sie am Ende des Workshops gemeinsam öffnen.</p>
+        <p class="mb-0" style="max-width:46ch">Schreib deinem Team Fanpost. Alle Briefe bleiben versiegelt, bis wir sie am Ende des Workshops gemeinsam öffnen – erst dann sieht man, von wem sie sind.</p>
       </div>
       <div class="col-md-5 order-1 order-md-2 text-center">
         <svg class="envbig" viewBox="0 0 400 320" aria-hidden="true">
@@ -181,7 +181,7 @@ body.joined .hero .row{padding-block:14px}body.joined .cut{margin:0}body.joined 
       <div class="form-text text-end" id="c2">0 / 280</div>
       <span class="form-label fw-semibold mt-2 d-block">Ein Sticker obendrauf</span>
       <div class="d-flex flex-wrap gap-2" id="stks"></div>
-      <p class="small text-secondary mt-3 mb-0">Anonym: Dein Name wird nicht mit dem Brief gespeichert.</p>
+      <p class="small text-secondary mt-3 mb-0">Dein Name steht auf dem Brief. Sichtbar wird er erst, wenn wir alle Briefe gemeinsam öffnen.</p>
       <p class="text-danger fw-semibold small mb-0" id="dlgErr"></p>
       <div class="d-flex flex-wrap justify-content-end gap-2 mt-3">
         <button class="btn btn-outline-primary" type="button" id="dlgX">Abbrechen</button>
@@ -198,6 +198,7 @@ body.joined .hero .row{padding-block:14px}body.joined .cut{margin:0}body.joined 
 .letter-card .q{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 2px}
 .letter-card .a{font-size:19px;font-weight:500;line-height:1.4;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .letter-card .a:last-child{margin:0}
+.letter-card .from{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--enbw-blue);font-size:18px}
 </style>
   <section id="vOpen" class="hide">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
@@ -291,7 +292,7 @@ function renderCards(){
   if(!inbox){$('#cards').innerHTML='<div class="empty">Briefe werden geöffnet …</div>';return}
   $('#openHint').textContent=inbox.length?inbox.length+(inbox.length===1?' Brief':' Briefe')+' von deinem Team. Lies in Ruhe – das ist alles für dich.':'Diesmal ist kein Brief bei dir angekommen.';
   $('#copyB').classList.toggle('hide',!inbox.length);
-  $('#cards').innerHTML=inbox.map((p,i)=>`<article class="card letter-card" style="animation-delay:${Math.min(i,12)*.15}s"><span class="sk">${STK[p.sticker]||STK.heart}</span><p class="q">${esc(Q1)}</p><p class="a">${esc(p.a1)}</p>${p.a2?`<p class="q">${esc(Q2)}</p><p class="a">${esc(p.a2)}</p>`:''}</article>`).join('');
+  $('#cards').innerHTML=inbox.map((p,i)=>`<article class="card letter-card" style="animation-delay:${Math.min(i,12)*.15}s"><span class="sk">${STK[p.sticker]||STK.heart}</span><p class="q">${esc(Q1)}</p><p class="a">${esc(p.a1)}</p>${p.a2?`<p class="q">${esc(Q2)}</p><p class="a">${esc(p.a2)}</p>`:''}${p.from_name?`<p class="from">von ${esc(p.from_name)}</p>`:''}</article>`).join('');
 }
 
 function renderFac(){
@@ -359,7 +360,7 @@ $('#bReset').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.da
   try{await rpc('gv_admin_reset',{p_room:room,p_key:akey});sent={};ls.set('gv-sent-'+room,sent);delete b.dataset.armed;b.textContent='Zurückgesetzt ✓';poll()}catch(err){$('#fsum').textContent=err.message}});
 $('#ftab').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.armed){try{await rpc('gv_admin_remove',{p_room:room,p_key:akey,p_person:b.dataset.del});poll()}catch(err){$('#fsum').textContent=err.message}}else{b.dataset.armed=1;b.textContent='sicher?'}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopiert ✓'}catch(err){b.textContent='Bitte manuell kopieren'}});
-$('#copyB').addEventListener('click',async()=>{const t=(inbox||[]).map((p,i)=>`Brief ${i+1}\n${Q1}\n${p.a1}${p.a2?`\n${Q2}\n${p.a2}`:''}`).join('\n\n');try{await navigator.clipboard.writeText('Good Vibes to Go – meine Fanpost\n\n'+t);$('#copyB').textContent='Kopiert ✓'}catch(e){$('#copyB').textContent='Kopieren ging nicht'}});
+$('#copyB').addEventListener('click',async()=>{const t=(inbox||[]).map((p,i)=>`Brief ${i+1}${p.from_name?' von '+p.from_name:''}\n${Q1}\n${p.a1}${p.a2?`\n${Q2}\n${p.a2}`:''}`).join('\n\n');try{await navigator.clipboard.writeText('Good Vibes to Go – meine Fanpost\n\n'+t);$('#copyB').textContent='Kopiert ✓'}catch(e){$('#copyB').textContent='Kopieren ging nicht'}});
 
 // ---- Start ----
 (async()=>{
