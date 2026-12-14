@@ -49,6 +49,22 @@ module MailboxSteps
     as_browser("select gv_admin_remove($1, $2, $3)", [room.code, room.admin_key, person.id])
   end
 
+  def my_letters(room, person, key: person.pkey)
+    as_browser("select * from gv_my_letters($1, $2, $3)", [room.code, person.id, key])
+  end
+
+  def change_letter(room, person, letter_id, text:, key: person.pkey)
+    as_browser("select gv_letter_update($1, $2, $3, $4, $5, '', 'star')", [room.code, person.id, key, letter_id, text])
+  end
+
+  def delete_letter(room, person, letter_id, key: person.pkey)
+    as_browser("select gv_letter_delete($1, $2, $3, $4)", [room.code, person.id, key, letter_id])
+  end
+
+  def close_mailbox(room)
+    as_browser("select gv_admin_set($1, $2, false, true)", [room.code, room.admin_key])
+  end
+
   def mailbox_state(room, person)
     JSON.parse(as_browser("select gv_state($1, $2, $3) as s", [room.code, person.id, person.pkey]).first["s"])
   end
