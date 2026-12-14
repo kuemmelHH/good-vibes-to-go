@@ -68,3 +68,4 @@ DATABASE_URL=postgres://user:pass@localhost:5432/postgres bundle exec rspec
 - `config.js` – Supabase-URL und Key
 - `supabase-setup.sql` – Tabellen und Funktionen
 - `spec/` – Specs, `.github/workflows/specs.yml` – automatischer Lauf
+- `assets/` – Bootstrap und Schrift (Barlow, SIL Open Font License) direkt mitgeliefert, damit Firmen-Firewalls nichts sperren
