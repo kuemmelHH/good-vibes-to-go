@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Good Vibes to Go</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/bootstrap.min.css">
 <style>
 /* VOICE: warm, aber aufgeräumt – EnBW-Kundenauftritt, Wertschätzung ohne Kitsch
    IDEA: ein Briefkasten voller versiegelter Umschläge, der erst am Ende aufgeht
    PICTURE: verspielter Header mit Herz-Umschlag; darunter ruhige Bootstrap-Oberfläche
    COLOUR and TYPE: EnBW-Tiefblau #000099 + Orange #FD951F auf Weiß; Barlow (DIN-nah)
    LAYOUT: Bootstrap-Container, Header-Band, Statusleiste, darunter die aktuelle Aufgabe */
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/barlow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/barlow-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2")}
 :root{color-scheme:light;--enbw-blue:#000099;--enbw-orange:#fd951f;--ink:#000099;--tan:#fd951f;--bs-heading-color:#000099;--hero:#cfdaf0;--env:#e3eaf8;--line:#d6ddef;--muted:#4a5078;
 --bs-body-font-family:Barlow,"DIN Next","Helvetica Neue",Arial,sans-serif;--bs-body-font-size:1.0625rem;--bs-body-color:#0b1033;--bs-body-bg:#fff;
 --bs-primary:#000099;--bs-primary-rgb:0,0,153;--bs-link-color:#000099;--bs-link-color-rgb:0,0,153;--bs-link-hover-color:#000066;--bs-border-color:#d6ddef;--bs-border-radius:.75rem;--bs-border-radius-lg:1rem;--bs-secondary-color:#4a5078;--bs-focus-ring-color:rgba(0,0,153,.3)}
@@ -41,7 +44,9 @@ h2,h2.h3,h2.h4{font-weight:700;color:var(--enbw-blue);letter-spacing:-.01em}
 .envbig{width:100%;max-width:400px;aspect-ratio:1.25}
 .envbig .heart{animation:beat 2.4s ease-in-out infinite;transform-origin:50% 45%;transform-box:fill-box}
 @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
-@media(max-width:767.98px){.hero .blob2{width:38%;height:26%}.envbig{max-width:250px}}
+@media(max-width:767.98px){.hero .blob2{width:38%;height:26%}.envbig{max-width:160px}.hero .row{padding-block:18px}
+body.joined .hero .envbig,body.joined .hero .sub,body.joined .hero p.mb-0,body.joined .hero .blob2{display:none}
+body.joined .hero .row{padding-block:14px}body.joined .cut{margin:0}body.joined .cut span{font-size:26px;padding:2px 8px 4px}}
 </style>
 <header class="hero">
   <svg class="blob1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100L78 38 42 32 0 62Z"/></svg>
@@ -97,6 +102,20 @@ h2,h2.h3,h2.h4{font-weight:700;color:var(--enbw-blue);letter-spacing:-.01em}
 </style>
 <main class="container py-4 py-md-5">
 
+<style>
+.steps{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;background:#eef2fa;border-radius:12px;padding:10px 12px;font-weight:600;line-height:1.3;color:var(--muted)}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--enbw-blue);border:2px solid var(--enbw-blue);font-weight:700}
+.steps li.on{background:var(--enbw-blue);color:#fff}.steps li.on::before{border-color:var(--enbw-orange);background:var(--enbw-orange)}
+.steps li.done{opacity:.6}
+@media(max-width:575.98px){.steps{grid-template-columns:1fr;gap:6px}.steps li{padding:8px 10px}}
+</style>
+  <ol class="steps hide" id="steps" aria-label="So geht's">
+    <li id="st1">Vornamen eingeben</li>
+    <li id="st2">Für jede Person einen Umschlag öffnen und ein, zwei Sätze schreiben</li>
+    <li id="st3">Am Ende öffnen wir alle gemeinsam die Post</li>
+  </ol>
+
   <section id="vLoad" class="card border p-4"><h2 class="h3">Einen Moment …</h2><p class="text-secondary mb-0" id="loadMsg">Der Briefkasten wird geöffnet.</p></section>
 
   <section id="vStart" class="hide">
@@ -121,12 +140,13 @@ h2,h2.h3,h2.h4{font-weight:700;color:var(--enbw-blue);letter-spacing:-.01em}
     <p class="text-secondary">Dein Vorname, so wie dein Team dich kennt. Unter diesem Namen landet deine Fanpost bei dir.</p>
     <form id="joinF" class="d-flex flex-wrap gap-2">
       <input type="text" class="form-control flex-grow-1 w-auto" id="joinName" maxlength="30" autocomplete="given-name" placeholder="z. B. Melli" required>
-      <button class="btn btn-primary" type="submit">Briefkasten aufstellen</button>
+      <button class="btn btn-primary" type="submit">Mitmachen</button>
     </form>
     <p class="text-danger fw-semibold small mt-2 mb-0" id="joinErr"></p>
   </section>
 
   <section id="vWrite" class="hide">
+    <div class="alert alert-success fw-semibold fs-5" id="sentMsg" role="status" hidden></div>
     <div class="alert alert-warning border-0 border-start border-4 border-warning" id="closedMsg" hidden>Der Briefeinwurf ist geschlossen. Gleich öffnen wir alle zusammen die Post.</div>
     <h2 class="h3 mb-1">Fanpost schreiben</h2>
     <p class="text-secondary">Wähl einen Umschlag, schreib zwei kurze Sätze und wirf ihn ein. Konkret schlägt perfekt: ein Satz pro Frage reicht völlig.</p>
@@ -246,6 +266,10 @@ function render(){
   $('#sdot').classList.toggle('open',S.open);
   $('#status').textContent=!room?'Kein Briefkasten gewählt':!S.exists?'Briefkasten nicht gefunden':S.open?'Die Post ist offen!':S.closed?'Einwurf geschlossen – gleich wird geöffnet':'Briefeinwurf offen – Briefe bleiben versiegelt';
   const mine=S.me_ok&&me?S.people.find(p=>p.id===me.id):null;
+  document.body.classList.toggle('joined',!!mine);
+  const step=!S.exists?0:!mine?1:S.open?0:S.closed?3:2;
+  $('#steps').classList.toggle('hide',!step);
+  [1,2,3].forEach(i=>{const li=$('#st'+i);li.classList.toggle('on',i===step);li.classList.toggle('done',i<step);if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
   $('#who').textContent=room?('Briefkasten '+room+(mine?' · '+mine.name:'')):'';
   if(admin)renderFac();
   if(!S.exists){show(['vLoad']);$('#loadMsg').textContent='Den Briefkasten „'+room+'“ gibt es nicht. Prüf bitte den Link oder Code.';return}
@@ -313,7 +337,7 @@ for(const n of [1,2])$('#q'+n).addEventListener('input',e=>{$('#c'+n).textConten
 $('#letterF').addEventListener('submit',async e=>{
   e.preventDefault();const a1=$('#q1').value.trim(),a2=$('#q2').value.trim();if(!a1||!current)return;
   $('#dlgGo').disabled=true;$('#dlgGo').textContent='Wird eingeworfen …';
-  try{await rpc('gv_send',{p_room:room,p_person:me.id,p_pkey:me.pkey,p_to:current,p_a1:a1,p_a2:a2,p_sticker:stk});sent[current]=1;ls.set('gv-sent-'+room,sent);closeDlg();poll()}
+  try{await rpc('gv_send',{p_room:room,p_person:me.id,p_pkey:me.pkey,p_to:current,p_a1:a1,p_a2:a2,p_sticker:stk});sent[current]=1;ls.set('gv-sent-'+room,sent);const nm=S.people.find(p=>p.id===current)?.name||'';const m=$('#sentMsg');m.textContent='✓ Dein Brief an '+nm+' ist eingeworfen. Weiter mit dem nächsten Umschlag.';m.hidden=false;closeDlg();poll();m.scrollIntoView({block:'center',behavior:'smooth'})}
   catch(err){$('#dlgErr').textContent=err.message;$('#dlgGo').disabled=false;$('#dlgGo').textContent='Nochmal versuchen'}
 });
 $('#joinF').addEventListener('submit',async e=>{
