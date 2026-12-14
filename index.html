@@ -168,11 +168,16 @@ body.joined .hero .row{padding-block:14px}body.joined .cut{margin:0}body.joined 
 .stk{width:46px;height:46px;border-radius:12px;border:1px solid #c4cce6;background:#f4f6fc;padding:6px;cursor:pointer}
 .stk[aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--enbw-orange)}
 .stk svg{width:100%;height:100%}
+.mine{background:#eef2fa;border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.mine-item{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:6px 0;border-top:1px solid var(--line)}
+.mine-item:first-of-type{border-top:0}
+.mine-item span{flex:1 1 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
   <div class="dlg hide" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
     <form class="card p-4" id="letterF">
       <p class="small fw-semibold text-secondary mb-0" id="dlgH">Fanpost für</p>
       <p class="h3 fw-bold mb-3" style="color:var(--enbw-blue)" id="dlgTo"></p>
+      <div class="mine hide" id="mine"></div>
       <label class="form-label fw-semibold" for="q1">Was ich an deiner Art zu arbeiten schätze …</label>
       <textarea class="form-control" id="q1" maxlength="280" required></textarea>
       <div class="form-text text-end" id="c1">0 / 280</div>
@@ -336,9 +341,21 @@ function openDlg(id){
   current=id;$('#dlgTo').textContent=S.people.find(p=>p.id===id)?.name||'';
   $('#q1').value='';$('#q2').value='';stk='heart';$('#c1').textContent='0 / 280';$('#c2').textContent='0 / 280';$('#dlgErr').textContent='';
   $('#stks').innerHTML=Object.keys(STK).map(k=>`<button type="button" class="stk" data-s="${k}" aria-pressed="${k===stk}" aria-label="Sticker ${STKN[k]}">${STK[k]}</button>`).join('');
+  editing=null;$('#dlgH').textContent='Fanpost für';
   $('#dlgGo').disabled=false;$('#dlgGo').textContent='Einwerfen';
+  myL=[];renderMine();loadMine(id);
   $('#dlg').classList.remove('hide');setTimeout(()=>$('#q1').focus(),50);
 }
+// Karte 10: eigene Briefe an diese Person, zum Bearbeiten und Löschen
+let editing=null,myL=[];
+async function loadMine(id){try{const all=await rpc('gv_my_letters',{p_room:room,p_person:me.id,p_pkey:me.pkey});if(current===id){myL=(all||[]).filter(l=>l.to_person===id);renderMine()}}catch(e){}}
+function renderMine(){
+  const box=$('#mine');if(!myL.length){box.classList.add('hide');box.innerHTML='';return}
+  box.classList.remove('hide');
+  box.innerHTML=`<p class="small fw-semibold mb-1">Deine Briefe an ${esc($('#dlgTo').textContent)} <span class="fw-normal text-secondary">· Bearbeiten geht nur in diesem Browser</span></p>`+myL.map(l=>`<div class="mine-item"><span>${esc(l.a1)}</span><button type="button" class="btn btn-link btn-sm p-0" data-edit="${esc(l.letter_id)}">Bearbeiten</button><button type="button" class="btn btn-link btn-sm link-danger p-0" data-delete="${esc(l.letter_id)}">Löschen</button></div>`).join('');
+}
+function setStk(k){stk=STK[k]?k:'heart';for(const x of document.querySelectorAll('.stk'))x.setAttribute('aria-pressed',x.dataset.s===stk)}
+function showSent(text){const m=$('#sentMsg');m.textContent=text;m.hidden=false;m.scrollIntoView({block:'center',behavior:'smooth'})}
 function closeDlg(){$('#dlg').classList.add('hide');current=null}
 
 // ---- Ereignisse ----
@@ -346,12 +363,29 @@ $('#envs').addEventListener('click',e=>{const b=e.target.closest('.env');if(b&&!
 $('#dlgX').addEventListener('click',closeDlg);
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)closeDlg()});
+$('#mine').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+  if(ed){const l=myL.find(x=>x.letter_id===ed.dataset.edit);if(!l)return;editing=l.letter_id;
+    $('#q1').value=l.a1;$('#q2').value=l.a2||'';$('#c1').textContent=l.a1.length+' / 280';$('#c2').textContent=(l.a2||'').length+' / 280';setStk(l.sticker);
+    $('#dlgH').textContent='Brief bearbeiten für';$('#dlgGo').textContent='Änderung speichern';$('#q1').focus();return}
+  if(del){if(!del.dataset.armed){del.dataset.armed=1;del.textContent='Wirklich löschen?';return}
+    const id=current,nm=$('#dlgTo').textContent;
+    try{await rpc('gv_letter_delete',{p_room:room,p_person:me.id,p_pkey:me.pkey,p_letter:del.dataset.delete});
+      myL=myL.filter(x=>x.letter_id!==del.dataset.delete);if(editing===del.dataset.delete){editing=null;$('#q1').value='';$('#q2').value='';$('#dlgH').textContent='Fanpost für';$('#dlgGo').textContent='Einwerfen'}
+      if(!myL.length){delete sent[id];ls.set('gv-sent-'+room,sent)}
+      renderMine();poll();$('#dlgErr').textContent='';showSent('Dein Brief an '+nm+' ist gelöscht.')}
+    catch(err){$('#dlgErr').textContent=err.message}}
+});
 $('#stks').addEventListener('click',e=>{const b=e.target.closest('.stk');if(!b)return;stk=b.dataset.s;for(const x of document.querySelectorAll('.stk'))x.setAttribute('aria-pressed',x===b)});
 for(const n of [1,2])$('#q'+n).addEventListener('input',e=>{$('#c'+n).textContent=e.target.value.length+' / 280'});
 $('#letterF').addEventListener('submit',async e=>{
   e.preventDefault();const a1=$('#q1').value.trim(),a2=$('#q2').value.trim();if(!a1||!current)return;
-  $('#dlgGo').disabled=true;$('#dlgGo').textContent='Wird eingeworfen …';
-  try{await rpc('gv_send',{p_room:room,p_person:me.id,p_pkey:me.pkey,p_to:current,p_a1:a1,p_a2:a2,p_sticker:stk});sent[current]=1;ls.set('gv-sent-'+room,sent);const nm=S.people.find(p=>p.id===current)?.name||'';const m=$('#sentMsg');m.textContent='✓ Dein Brief an '+nm+' ist eingeworfen. Weiter mit dem nächsten Umschlag.';m.hidden=false;closeDlg();poll();m.scrollIntoView({block:'center',behavior:'smooth'})}
+  $('#dlgGo').disabled=true;$('#dlgGo').textContent=editing?'Wird gespeichert …':'Wird eingeworfen …';
+  const nm=S.people.find(p=>p.id===current)?.name||'';
+  try{
+    if(editing){await rpc('gv_letter_update',{p_room:room,p_person:me.id,p_pkey:me.pkey,p_letter:editing,p_a1:a1,p_a2:a2,p_sticker:stk});closeDlg();poll();showSent('✓ Dein Brief an '+nm+' ist geändert.')}
+    else{await rpc('gv_send',{p_room:room,p_person:me.id,p_pkey:me.pkey,p_to:current,p_a1:a1,p_a2:a2,p_sticker:stk});sent[current]=1;ls.set('gv-sent-'+room,sent);closeDlg();poll();showSent('✓ Dein Brief an '+nm+' ist eingeworfen. Weiter mit dem nächsten Umschlag.')}
+  }
   catch(err){$('#dlgErr').textContent=err.message;$('#dlgGo').disabled=false;$('#dlgGo').textContent='Nochmal versuchen'}
 });
 $('#joinF').addEventListener('submit',async e=>{

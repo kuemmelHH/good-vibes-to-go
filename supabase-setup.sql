@@ -132,8 +132,44 @@ begin
   update rooms set is_open = false, is_closed = false where code = p_room;
 end $$;
 
+-- Karte 10: eigene Briefe bis zum Schließen ansehen, ändern, löschen (nur mit dem persönlichen Schlüssel).
+create or replace function gv_my_letters(p_room text, p_person uuid, p_pkey text)
+returns table(letter_id uuid, to_person uuid, to_name text, a1 text, a2 text, sticker text)
+language plpgsql security definer set search_path = public stable as $$
+begin
+  if not gv_me_ok(p_room, p_person, p_pkey) then raise exception 'Du bist in diesem Briefkasten nicht angemeldet.'; end if;
+  return query select po.id, po.to_person, pp.name, po.a1, po.a2, po.sticker
+    from posts po join people pp on pp.id = po.to_person
+    where po.room = p_room and po.from_person = p_person order by pp.name, po.k;
+end $$;
+
+create or replace function gv_letter_check(p_room text, p_person uuid, p_pkey text, p_letter uuid)
+returns void language plpgsql security definer set search_path = public stable as $$
+begin
+  if not gv_me_ok(p_room, p_person, p_pkey) then raise exception 'Du bist in diesem Briefkasten nicht angemeldet.'; end if;
+  if (select is_closed from rooms where code = p_room) then raise exception 'Der Einwurf ist geschlossen.'; end if;
+  if not exists(select 1 from posts where id = p_letter and room = p_room and from_person = p_person) then raise exception 'Das ist nicht dein Brief.'; end if;
+end $$;
+
+create or replace function gv_letter_update(p_room text, p_person uuid, p_pkey text, p_letter uuid, p_a1 text, p_a2 text, p_sticker text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform gv_letter_check(p_room, p_person, p_pkey, p_letter);
+  update posts set a1 = trim(p_a1), a2 = coalesce(trim(p_a2), ''), sticker = coalesce(p_sticker, 'heart') where id = p_letter;
+end $$;
+
+create or replace function gv_letter_delete(p_room text, p_person uuid, p_pkey text, p_letter uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform gv_letter_check(p_room, p_person, p_pkey, p_letter);
+  delete from posts where id = p_letter;
+end $$;
+
 revoke execute on function gv_me_ok(text, uuid, text) from public, anon, authenticated;
 grant execute on function gv_create_room(text), gv_join(text, text), gv_state(text, uuid, text),
   gv_send(text, uuid, text, uuid, text, text, text), gv_inbox(text, uuid, text),
   gv_admin_ok(text, text), gv_admin_set(text, text, boolean, boolean),
-  gv_admin_remove(text, text, uuid), gv_admin_reset(text, text) to anon, authenticated;
+  gv_admin_remove(text, text, uuid), gv_admin_reset(text, text),
+  gv_my_letters(text, uuid, text), gv_letter_update(text, uuid, text, uuid, text, text, text),
+  gv_letter_delete(text, uuid, text, uuid) to anon, authenticated;
+revoke execute on function gv_letter_check(text, uuid, text, uuid) from public, anon, authenticated;
